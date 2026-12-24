@@ -229,15 +229,16 @@ rm "/home/nixos/.config/nixos/live_iso"
 Python dependencies can be troublesome with NixOs's non-FHS filesystem. I either:
 
 - Use [distrobox](https://distrobox.it/) and run an Ubuntu shell
-- Use [fix-python](https://github.com/GuillaumeDesforges/fix-python) for something quick from my old laptop
+- Use [fix-python](https://github.com/GuillaumeDesforges/fix-python) for something quick from my laptop
 
 # Paths
 
 - `~/.config/nixos/`: Where this repo lives locally. It didn't necessarily have to be here but I chose this location.
 - `/var/lib/sops-nix/key.txt` : Decrypts sops secrets.
 - `~/projects/`
+- `~/data/`: Data for projects.
 - `~/notes/`
-- `~/restic-repo/`: Where I backup the above paths to.
+- `~/restic-repo/`: Where I backup some of the above paths locally.
 
 # Configuring programs (Stow)
 

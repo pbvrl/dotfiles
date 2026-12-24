@@ -30,7 +30,7 @@ in {
         command = "${autologin}";
         user = config.userDefinedGlobalVariables.username;
       };
-      default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${sessions}";
+      default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${sessions} --cmd ${pkgs.rijan}/bin/river-rijan";
     };
   };
 }

@@ -6,7 +6,6 @@
 #  zoxide
 #  sesh
 #  fzf
-#  tmux-fzf
 #  fd
 
 SELF_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)/$(basename -- "${BASH_SOURCE[0]}")"

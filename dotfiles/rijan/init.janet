@@ -1,7 +1,7 @@
 (def super {:mod4 true})
 (def super-shift {:mod4 true :shift true})
 (def alt {:mod1 true})
-(def large [1870 1150])
+(def large [1890 1190])
 
 (merge-into
   config
@@ -18,6 +18,7 @@
                 "fnott"
                 "gammastep -O 3800"
                 "handy --start-hidden"
+                "$HOME/.config/nixos/scripts/llmfit__serve.sh"
                 "$HOME/.config/nixos/scripts/quickshell__keybindhelper.qml"
                 `ghostty --class=tmux.term --gtk-tabs-location=hidden --initial-command="sesh connect $(zoxide query ~/projects/*/master)"`
                 "firefox"
@@ -34,21 +35,27 @@
     {:key [:e super] :size [700 200]
      :command `ghostty --class=brightness.term --gtk-tabs-location=hidden --initial-command="$HOME/.config/nixos/scripts/brightnessctl.sh; exec bash"`}
     "private.term"
-    {:key [:h alt] :size large
+    {:key [:l alt] :size large
      :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class private.term --workspace private -- bash -c '$HOME/.config/nixos/private/scripts/scratchpad.sh; exec bash'`}
-    "localai.term"
+    "ai.term"
     {:key [:i alt] :size large
-     :command `WEZTERM_TITLEBAR=light wezterm --config initial_cols=184 --config initial_rows=49 start --class localai.term --workspace localai -- bash -c 'cd ~/.config/nixos; claude --resume; exec bash'`}
+     :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class ai.term --workspace ai -- bash -c 'cd ~/.config/nixos; herdr; exec bash'`}
     # opencode attach http://vps:4096
-    "remoteai.term"
+    "review.term"
     {:key [:u alt] :size large
-     :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class remoteai.term --workspace remoteai -- bash -c 'opencode; exec bash'`}
+     :command `ghostty --class=review.term --gtk-tabs-location=hidden --initial-command="cd $(zoxide query ~/projects/*/master) && tuicr"`}
+    "llm.term"
+    {:key [:h alt] :size large
+     :command `ghostty --class=llm.term --gtk-tabs-location=hidden --initial-command=tenere`}
+    # "remoteai.term"
+    # {:key [:u alt] :size large
+    #  :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class remoteai.term --workspace remoteai -- bash -c 'opencode; exec bash'`}
     # "ghdash.term"
     # {:key [:s alt] :size large
     #  :command `ghostty --class=ghdash.term --title=ghdash --gtk-tabs-location=hidden --window-decoration=auto --initial-command='gh-dash; exec bash'`}
     "news.term"
     {:key [:d alt] :size large
-     :command `ghostty --class=news.term --title=news --gtk-tabs-location=hidden --window-decoration=auto --initial-command=newsraft`}}})
+     :command `ghostty --class=news.term --title=news --gtk-tabs-location=hidden --window-decoration=auto --initial-command=newsagg`}}})
 
 (array/push
   (config :xkb-bindings)

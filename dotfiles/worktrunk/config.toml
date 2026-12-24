@@ -1,0 +1,8 @@
+# Bare-repo projects (~/projects/<project>/.bare) keep their worktrees inside the project folder: <project>/<branch>.
+# Other repos keep worktrunk's default: <repo>.<branch> next to the repo.
+worktree-path = '{% if repo == ".bare" %}{{ repo_path }}/../{{ branch | sanitize }}{% else %}{{ repo_path }}/../{{ repo }}.{{ branch | sanitize }}{% endif %}'
+
+[aliases]
+# wt switch, then connect to the worktree's tmux session with sesh instead of cd-ing this shell.
+# wt sw (picker), wt sw <branch>, wt sw -c <branch> [--base=@]
+sw = "wt switch {{ args }} --no-cd -x sesh -- connect '{% raw %}{{ worktree_path }}{% endraw %}'"

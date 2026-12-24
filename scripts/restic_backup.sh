@@ -10,6 +10,7 @@ restic backup ~/projects ~/notes ~/.config/nixos /var/lib/sops-nix/key.txt --rep
   --exclude='*/.venv' \
   --exclude='*/node_modules' \
   --exclude='*.iso' \
+  --exclude-caches \
   --compression max
 
 restic forget --prune --group-by '' \

@@ -29,3 +29,15 @@ C-r = [
     ":redraw",
     ":reload-all"
 ]
+
+[keys.normal.space]
+m = [
+    ":update",
+    ":insert-output mdfried '%{buffer_name}' </dev/tty >/dev/tty 2>&1",
+    ":redraw",
+    ":reload-all"
+]
+n = [
+    ":update",
+    ":run-shell-command ~/.config/nixos/scripts/mdfried__tmux_split.sh '%{buffer_name}'",
+]

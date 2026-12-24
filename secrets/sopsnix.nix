@@ -11,7 +11,7 @@ in {
       ANTHROPIC_API_KEY = {owner = user;};
       OPENROUTER_API_KEY = {owner = user;};
       VPS_API_KEY = {owner = user;};
-      USUAL_USBS_SERIALS = {owner = "usbAutomount";};
+      USUAL_USBS_SERIALS = {owner = user;};
       "git/USER_NAME" = {owner = user;};
       "git/USER_EMAIL" = {owner = user;};
     };

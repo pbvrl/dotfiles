@@ -41,15 +41,15 @@ ShellRoot {
             "category": "Compositor - River",
             "keybindings": [
                 { "key": "Super+1-9", "description": "Switch to workspace" },
-                { "key": "Alt+u", "description": "Toggle claude code (Run 'claude')" },
-                { "key": "Alt+i", "description": "Toggle claude code (Run opencode)" },
-                { "key": "Alt+h", "description": "Toggle private scratchpad" },
-                { "key": "Alt+a", "description": "Dismiss notification (mako)" },
-                { "key": "Alt+z", "description": "Toggle notifications" },
+                { "key": "Alt+u", "description": "Toggle code review (tuicr)" },
+                { "key": "Alt+i", "description": "Toggle AI agents (herdr)" },
+                { "key": "Alt+l", "description": "Toggle private scratchpad" },
+                { "key": "Alt+a", "description": "Dismiss notification (fnott)" },
                 { "key": "Alt+c", "description": "Screenshot to clipboard" },
-                { "key": "Alt+d", "description": "Toggle RSS (newsraft)" },
+                { "key": "Alt+d", "description": "Toggle news (newsagg)" },
+                { "key": "Alt+h", "description": "Toggle local LLM chat (tenere)" },
                 { "key": "Super+q", "description": "Toggle nmtui (wifi)" },
-                { "key": "Super+w", "description": "Toggle pulsemixer (audio)" },
+                { "key": "Super+w", "description": "Toggle wiremix (audio)" },
                 { "key": "Super+e", "description": "Toggle brightnessctl" },
                 { "key": "Super+p", "description": "Fuzzel (App launcher)" },
                 { "key": "Super+h", "description": "Toggle this helper" },
@@ -92,9 +92,15 @@ ShellRoot {
                 { "key": "Alt+o", "description": "Open sessionizer (sesh)" },
                 { "key": "Alt+Tab", "description": "Switch to last sesion" },
                 { "key": "Alt+v", "description": "Paste screenshot to claude code" },
-                { "key": "Alt+p", "description": "Open command palette" },
                 { "key": "Alt+m", "description": "Split panes vertically" },
-                { "key": "Alt+Esc", "description": "Tmux extrakto" },
+            ]
+        },
+        {
+            "category": "Herdr",
+            "keybindings": [
+                { "key": "Alt+t", "description": "New tab" },
+                { "key": "Alt+j", "description": "Focus previous agent" },
+                { "key": "Alt+k", "description": "Focus next agent" },
             ]
         },
         {
@@ -110,7 +116,9 @@ ShellRoot {
         {
             "category": "Helix",
             "keybindings": [
-                { "key": "Ctrl+s", "description":  "Write (save changes)" },
+                { "key": "Space+m", "description":  "Render markdown (mdfried)" },
+                { "key": "Space+n", "description":  "Render markdown as you save (mdfried+tmux)" },
+                { "key": "Ctrl+r", "description":  "Replace all (scooter)" },
             ]
         },
         {
@@ -134,10 +142,10 @@ ShellRoot {
     property var sourceFiles: [
         "~/.config/nixos/dotfiles/kanata/kanata.kbd",
         "~/.config/nixos/scripts_as_dotfiles/quickshell/keyboard_overlay.qml",
-        "~/.config/nixos/scripts/river/init",
+        "~/.config/nixos/scripts_as_dotfiles/river/init",
         "~/.config/nixos/dotfiles/rijan/init.janet",
         "~/.config/nixos/dotfiles/fcitx5/config",
-        "~/.config/nixos/dotfiles/ghostty/ghostty",
+        "~/.config/nixos/dotfiles/ghostty/config",
         "~/.config/nixos/dotfiles/wezterm/wezterm.lua",
         "~/.config/nixos/dotfiles/tmux/.tmux.conf",
         "~/.config/nixos/dotfiles/helix/config.toml",

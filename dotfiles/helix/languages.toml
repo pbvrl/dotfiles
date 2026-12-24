@@ -69,7 +69,11 @@ auto-format = true
 
 [[language]]
 name = "markdown"
-language-servers = [ "marksman" ]
+language-servers = [ "marksman", "rumdl"]
+formatter = { command = "rumdl", args = ["check", "--fix", "--stdin"] }
+[language-server.rumdl]
+command = "rumdl"
+args = ["server"]
 
 [[language]]
 name = "toml"

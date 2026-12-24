@@ -19,6 +19,7 @@
     ../dotfiles/ntfyclient.nix
     ../dotfiles/fnott.nix
     ../dotfiles/restic.nix
+    ../dotfiles/claudecode.nix
   ];
 
   # non-nix PROGRAM CONFIGURATION
@@ -75,13 +76,11 @@
     libnotify
     # Terminal multiplexer
     tmux
-    tmuxPlugins.sensible
-    tmuxPlugins.tmux-fzf
-    tmuxPlugins.extrakto
     sesh
     # IDE
     helix
-    neovim # I don't use it anymore but I realize the majority of people who might try this setup do use it.
+    neovim # I don't use it anymore but the majority of people who might try this setup do
+    tuicr
     lazygit
     scooter # Allows global search-and-replace within helix
     lazysql
@@ -89,14 +88,14 @@
     zed-editor # For debuggers.
     # AI assistant
     claude-code
-    (opencode.overrideAttrs (old: {
-      node_modules = old.node_modules.overrideAttrs {outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";};
-    }))
+    opencode
+    tenere
+    llmfit
+    llama-cpp
     # App launcher
     fuzzel
     # Terminal
     ghostty
-    alacritty
     wezterm
     foot
     # Interactive shell
@@ -130,13 +129,13 @@
     firefox
     brave
     qutebrowser
-    # RSS
-    newsraft
     # Pdfs
     sioyek
     xournalpp
     # Git
     git
+    worktrunk
+    herdr
     delta
     difftastic
     git-lfs
@@ -153,7 +152,6 @@
     # Audio
     pipewire
     wireplumber
-    pulsemixer
     wiremix
     # Voice transcription
     handy
@@ -181,6 +179,7 @@
     mosh
     eternal-terminal
     # Miscelanious
+    mdfried
     ghgrab
     nix-search-cli
     trash-cli
@@ -189,6 +188,7 @@
     tty-clock
     libreoffice
     github-linguist
+    linecast
     # Languages
     ## Python
     python313
@@ -220,6 +220,7 @@
     alejandra
     ## Markdown
     marksman
+    rumdl
     ## Toml
     taplo
     ## Sql

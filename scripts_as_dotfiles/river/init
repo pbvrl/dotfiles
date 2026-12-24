@@ -10,6 +10,7 @@ riverctl spawn "quickshell"
 riverctl spawn "fnott"
 riverctl spawn "gammastep -O 3800"
 riverctl spawn "handy --start-hidden"
+riverctl spawn "$HOME/.config/nixos/scripts/llmfit__serve.sh"
 
 riverctl set-repeat 75 250
 riverctl input "pointer-1-1-kanata" tap enabled
@@ -57,8 +58,8 @@ riverctl set-focused-tags 1
 
 # Scratchpads
 
-LARGE_W=1870
-LARGE_H=1150
+LARGE_W=1890
+LARGE_H=1190
 
 riverctl rule-add -app-id wifi.term tags 512 # 00000000000000000000001000000000
 riverctl rule-add -app-id wifi.term float
@@ -83,27 +84,39 @@ riverctl rule-add -app-id private.term float
 riverctl rule-add -app-id private.term csd
 riverctl rule-add -app-id private.term dimensions "$LARGE_W" "$LARGE_H"
 riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'private.term' --workspace 'private' -- bash -c '$HOME/.config/nixos/private/scripts/scratchpad.sh; exec bash'"
-riverctl map normal Mod1 h spawn 'sh -c "riverctl toggle-focused-tags 4096; riverctl focus-view next"'
+riverctl map normal Mod1 l spawn 'sh -c "riverctl toggle-focused-tags 4096; riverctl focus-view next"'
 
-riverctl rule-add -app-id localai.term tags 8192 # 00000000000000000010000000000000
-riverctl rule-add -app-id localai.term float
-riverctl rule-add -app-id localai.term csd
-riverctl rule-add -app-id localai.term dimensions "$LARGE_W" "$LARGE_H"
-riverctl spawn "WEZTERM_TITLEBAR=light wezterm --config initial_cols=184 --config initial_rows=49 start --class 'localai.term' --workspace 'localai' -- bash -c 'cd ~/.config/nixos; claude --resume; exec bash'"
+riverctl rule-add -app-id ai.term tags 8192 # 00000000000000000010000000000000
+riverctl rule-add -app-id ai.term float
+riverctl rule-add -app-id ai.term csd
+riverctl rule-add -app-id ai.term dimensions "$LARGE_W" "$LARGE_H"
+riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'ai.term' --workspace 'ai' -- bash -c 'cd ~/.config/nixos; herdr; exec bash'"
 riverctl map normal Mod1 i spawn 'sh -c "riverctl toggle-focused-tags 8192; riverctl focus-view next"'
 
-riverctl rule-add -app-id remoteai.term tags 16384 # 00000000000000000100000000000000
-riverctl rule-add -app-id remoteai.term float
-riverctl rule-add -app-id remoteai.term csd
-riverctl rule-add -app-id remoteai.term dimensions "$LARGE_W" "$LARGE_H"
-# riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'remoteai.term' --workspace 'remoteai' -- bash -c 'opencode attach http://vps:4096; exec bash'"
-riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'remoteai.term' --workspace 'remoteai' -- bash -c 'opencode; exec bash'"
+riverctl rule-add -app-id review.term tags 16384 # 00000000000000000100000000000000
+riverctl rule-add -app-id review.term float
+riverctl rule-add -app-id review.term dimensions "$LARGE_W" "$LARGE_H"
+riverctl spawn "ghostty --class=review.term --gtk-tabs-location=hidden --initial-command='cd $DIR && tuicr; exec bash'"
 riverctl map normal Mod1 u spawn 'sh -c "riverctl toggle-focused-tags 16384; riverctl focus-view next"'
+
+riverctl rule-add -app-id llm.term tags 131072 # 00000000000000100000000000000000
+riverctl rule-add -app-id llm.term float
+riverctl rule-add -app-id llm.term dimensions "$LARGE_W" "$LARGE_H"
+riverctl spawn "ghostty --class=llm.term --gtk-tabs-location=hidden --initial-command='tenere; exec bash'"
+riverctl map normal Mod1 h spawn 'sh -c "riverctl toggle-focused-tags 131072; riverctl focus-view next"'
+
+# riverctl rule-add -app-id remoteai.term tags 16384 # 00000000000000000100000000000000
+# riverctl rule-add -app-id remoteai.term float
+# riverctl rule-add -app-id remoteai.term csd
+# riverctl rule-add -app-id remoteai.term dimensions "$LARGE_W" "$LARGE_H"
+# # riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'remoteai.term' --workspace 'remoteai' -- bash -c 'opencode attach http://vps:4096; exec bash'"
+# riverctl spawn "wezterm --config initial_cols=184 --config initial_rows=49 start --class 'remoteai.term' --workspace 'remoteai' -- bash -c 'opencode; exec bash'"
+# riverctl map normal Mod1 u spawn 'sh -c "riverctl toggle-focused-tags 16384; riverctl focus-view next"'
 
 riverctl rule-add -app-id news.term tags 32768 # 00000000000000001000000000000000
 riverctl rule-add -app-id news.term float
 riverctl rule-add -app-id news.term dimensions "$LARGE_W" "$LARGE_H"
-riverctl spawn "ghostty --class='news.term' --title='news' --gtk-tabs-location=hidden --window-decoration=auto --initial-command='newsraft'"
+riverctl spawn "ghostty --class='news.term' --title='news' --gtk-tabs-location=hidden --window-decoration=auto --initial-command='newsagg'"
 riverctl map normal Mod1 d spawn 'sh -c "riverctl toggle-focused-tags 32768; riverctl focus-view next"'
 
 # riverctl rule-add -app-id ghdash.term tags 65536 # 00000000000000010000000000000000

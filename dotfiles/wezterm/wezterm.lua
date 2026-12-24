@@ -8,13 +8,11 @@ config.show_new_tab_button_in_tab_bar = false
 
 local title_font_size = 11
 local edge = '#5c6370'
-local bar = os.getenv 'WEZTERM_TITLEBAR' == 'light' and { bg = '#ebebeb', fg = '#2e3436' } or {}
 config.window_frame = {
   font = wezterm.font { family = 'JetBrains Mono', weight = 'Bold' },
   font_size = title_font_size,
   border_left_width = '1px', border_right_width = '1px', border_top_height = '1px', border_bottom_height = '1px',
   border_left_color = edge, border_right_color = edge, border_top_color = edge, border_bottom_color = edge,
-  active_titlebar_bg = bar.bg, inactive_titlebar_bg = bar.bg, active_titlebar_fg = bar.fg, inactive_titlebar_fg = bar.fg,
 }
 wezterm.on('update-status', function(window)
   local title = window:active_workspace()
@@ -34,7 +32,6 @@ config.colors = {
   foreground = '#f8f8f2',
   ansi = { '#282c34', '#ff5555', '#50fa7b', '#f1fa8c', '#bd93f9', '#ff79c6', '#8be9fd', '#f8f8f2' },
   brights = { '#545c6e', '#ff6e6e', '#69ff94', '#ffffa5', '#d6acff', '#ff92df', '#a4ffff', '#ffffff' },
-  tab_bar = { background = bar.bg },
 }
 
 config.keys = {

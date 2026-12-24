@@ -35,6 +35,7 @@ in {
         "--exclude='*/.venv'"
         "--exclude='*/node_modules'"
         "--exclude='*.iso'"
+        "--exclude-caches"
         "--compression max"
       ];
       timerConfig = {
