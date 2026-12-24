@@ -16,7 +16,6 @@
     ../dotfiles/fcitx5.nix
     ../dotfiles/fish.nix
     ../dotfiles/tmux.nix
-    ../dotfiles/ntfyclient.nix
     ../dotfiles/fnott.nix
     ../dotfiles/restic.nix
     ../dotfiles/claudecode.nix
@@ -96,7 +95,6 @@
     fuzzel
     # Terminal
     ghostty
-    wezterm
     foot
     # Interactive shell
     fish
@@ -115,7 +113,6 @@
     showmethekey
     glow
     # Development environments
-    direnv
     distrobox
     # File manager tui
     yazi

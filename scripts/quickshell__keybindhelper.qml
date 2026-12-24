@@ -38,19 +38,18 @@ ShellRoot {
             ]
         },
         {
-            "category": "Compositor - River",
+            "category": "Compositor - River+forked Rijan",
             "keybindings": [
                 { "key": "Super+1-9", "description": "Switch to workspace" },
-                { "key": "Alt+u", "description": "Toggle code review (tuicr)" },
                 { "key": "Alt+i", "description": "Toggle AI agents (herdr)" },
-                { "key": "Alt+l", "description": "Toggle private scratchpad" },
                 { "key": "Alt+a", "description": "Dismiss notification (fnott)" },
                 { "key": "Alt+c", "description": "Screenshot to clipboard" },
-                { "key": "Alt+d", "description": "Toggle news (newsagg)" },
-                { "key": "Alt+h", "description": "Toggle local LLM chat (tenere)" },
-                { "key": "Super+q", "description": "Toggle nmtui (wifi)" },
-                { "key": "Super+w", "description": "Toggle wiremix (audio)" },
-                { "key": "Super+e", "description": "Toggle brightnessctl" },
+                { "key": "Alt+d", "description": "Toggle news (private)" },
+                { "key": "Alt+h", "description": "Toggle local LLM chat \n(tenere+llmfit+llama.cpp)" },
+                { "key": "Super+q", "description": "Toggle wifi (nmtui)" },
+                { "key": "Super+w", "description": "Toggle audio (wiremix)" },
+                { "key": "Super+e", "description": "Toggle brightness (brightnessctl)" },
+                { "key": "Alt+l", "description": "Toggle private scratchpad" },
                 { "key": "Super+p", "description": "Fuzzel (App launcher)" },
                 { "key": "Super+h", "description": "Toggle this helper" },
                 { "key": "Super+Shift+1-9", "description": "Move window to workspace" },
@@ -59,26 +58,15 @@ ShellRoot {
             ]
         },
         {
-            "category": "Fcitx5",
+            "category": "IDE - Helix",
             "keybindings": [
-                { "key": "Super+Shift", "description":  "Switch keyboard language" },
+                { "key": "Space+m", "description":  "Render markdown (mdfried)" },
+                { "key": "Space+n", "description":  "Render markdown as you save (mdfried+tmux)" },
+                { "key": "Ctrl+r", "description":  "Replace all (scooter)" },
             ]
         },
         {
-            "category": "WezTerm",
-            "keybindings": [
-                { "key": "Alt-f", "description":  "Enter copy mode (like tmux)" },
-                { "key": "Enter", "description":  "Exit copy mode, copying selection" },
-            ]
-        },
-        {
-            "category": "Handy",
-            "keybindings": [
-                { "key": "Alt-Space", "description":  "Toggle transcription" },
-            ]
-        },
-        {
-            "category": "Tmux",
+            "category": "Terminal multiplexer - Tmux",
             "keybindings": [
                 { "key": "Alt+t", "description": "New window" },
                 { "key": "Alt+w", "description": "Close window/pane" },
@@ -90,51 +78,54 @@ ShellRoot {
                 { "key": "Alt+k", "description": "Focus window/pane to the right" },
                 { "key": "Alt+g", "description": "Toggle lazygit in session dir" },
                 { "key": "Alt+o", "description": "Open sessionizer (sesh)" },
-                { "key": "Alt+Tab", "description": "Switch to last sesion" },
+                { "key": "Alt+Tab", "description": "Switch to last session" },
                 { "key": "Alt+v", "description": "Paste screenshot to claude code" },
                 { "key": "Alt+m", "description": "Split panes vertically" },
+                { "key": "Alt+f", "description": "Enter copy mode" },
             ]
         },
         {
-            "category": "Herdr",
+            "category": "Terminal multiplexer - Herdr",
             "keybindings": [
                 { "key": "Alt+t", "description": "New tab" },
                 { "key": "Alt+j", "description": "Focus previous agent" },
                 { "key": "Alt+k", "description": "Focus next agent" },
-            ]
-        },
-        {
-            "category": "Tmux copy mode",
-            "keybindings": [
                 { "key": "Alt+f", "description": "Enter copy mode" },
-                { "key": "Enter", "description": "Exit copy mode, copying selection" },
-                { "key": "jk, Ctrl+ud", "description": "Scroll" },
-                { "key": "Shift+v", "description": "Select line" },
-                { "key": "o", "description": "Move across selection" },
+                { "key": "Alt+g", "description": "Open tuicr in session dir" },
             ]
         },
         {
-            "category": "Helix",
+            "category": "Code review - tuicr",
             "keybindings": [
-                { "key": "Space+m", "description":  "Render markdown (mdfried)" },
-                { "key": "Space+n", "description":  "Render markdown as you save (mdfried+tmux)" },
-                { "key": "Ctrl+r", "description":  "Replace all (scooter)" },
+                { "key": "q", "description": "Exit" },
             ]
         },
         {
-            "category": "Fish",
+            "category": "Shell - Fish",
             "keybindings": [
                 { "key": "Ctrl+r", "description":  "History search (atuin)" },
-                { "key": "", "description":  "'y' Yazi alias" },
+                { "key": "'y'+Enter", "description":  "'yazi' alias" },
             ]
         },
         {
-            "category": "Yazi",
+            "category": "File manager - Yazi",
             "keybindings": [
                 { "key": "gp", "description": "Go to ~/projects" },
                 { "key": "gc", "description": "Go to ~/.config/nixos" },
                 { "key": "g...", "description": "Go to ..." },
-                { "key": "T", "description": "Toggle preview pane" },
+                { "key": "Shift+t", "description": "Toggle preview pane" },
+            ]
+        },
+        {
+            "category": "Voice - Handy",
+            "keybindings": [
+                { "key": "Alt-Space", "description":  "Toggle transcription" },
+            ]
+        },
+        {
+            "category": "Languages - Fcitx5",
+            "keybindings": [
+                { "key": "Super+Shift", "description":  "Switch keyboard language" },
             ]
         },
     ]
@@ -142,19 +133,20 @@ ShellRoot {
     property var sourceFiles: [
         "~/.config/nixos/dotfiles/kanata/kanata.kbd",
         "~/.config/nixos/scripts_as_dotfiles/quickshell/keyboard_overlay.qml",
-        "~/.config/nixos/scripts_as_dotfiles/river/init",
         "~/.config/nixos/dotfiles/rijan/init.janet",
-        "~/.config/nixos/dotfiles/fcitx5/config",
-        "~/.config/nixos/dotfiles/ghostty/config",
-        "~/.config/nixos/dotfiles/wezterm/wezterm.lua",
-        "~/.config/nixos/dotfiles/tmux/.tmux.conf",
         "~/.config/nixos/dotfiles/helix/config.toml",
+        "~/.config/nixos/dotfiles/tmux/.tmux.conf",
+        "~/.config/nixos/dotfiles/herdr/config.toml",
+        "~/.config/nixos/dotfiles/tuicr/config.toml",
         "~/.config/nixos/dotfiles/fish/config.fish",
         "~/.config/nixos/dotfiles/yazi/keymap.toml",
+        "~/.config/nixos/dotfiles/handy/settings_store.json",
+        "~/.config/nixos/dotfiles/fcitx5/**",
+        "~/.config/nixos/dotfiles/fcitx5.nix",
         "~/.config/nixos/scripts/quickshell__keybindhelper.qml"
     ]
     property string footerNote: "Also: Defaults from Helix/Neovim, Yazi, Lazygit, etc"
-    property string footerNote2: "For less frequent functionality, consider the app launcher or running scripts from the shell prompt.\nSee ~/.config/nixos/scripts/**"
+    property string footerNote2: "For less frequently used stuff, use the app launcher (Super+p) or run a script. See ~/.config/nixos/scripts/**"
 
     property var columns: {
         var weights = keybindingGroups.map(function (group) {

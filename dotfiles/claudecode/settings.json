@@ -27,26 +27,6 @@
 				]
 			}
 		],
-		"Notification": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "$HOME/.config/nixos/scripts_as_dotfiles/claudecode/hooks.py"
-					}
-				]
-			}
-		],
-		"Stop": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "$HOME/.config/nixos/scripts_as_dotfiles/claudecode/hooks.py"
-					}
-				]
-			}
-		],
 		"SessionStart": [
 			{
 				"matcher": "^(startup|resume|clear|compact|fork)$",

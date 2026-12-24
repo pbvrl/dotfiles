@@ -4,6 +4,17 @@ onboarding = false
 new_tab = "alt+t"
 previous_agent = "alt+j"
 next_agent = "alt+k"
+copy_mode = ["prefix+[", "alt+f"]
 
 [ui]
 prompt_new_tab_name = false
+
+[ui.toast]
+delivery = "system"
+
+[[keys.command]]
+key = "alt+g"
+type = "popup"
+command = "tuicr --working-tree || read -r _"
+width = "100%"
+height = "100%"

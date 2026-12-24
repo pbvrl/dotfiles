@@ -20,7 +20,7 @@
                 "handy --start-hidden"
                 "$HOME/.config/nixos/scripts/llmfit__serve.sh"
                 "$HOME/.config/nixos/scripts/quickshell__keybindhelper.qml"
-                `ghostty --class=tmux.term --gtk-tabs-location=hidden --initial-command="sesh connect $(zoxide query ~/projects/*/master)"`
+                `ghostty --class=tmux.term --gtk-tabs-location=hidden --initial-command="sesh connect $(zoxide query projects/ /master)"`
                 "firefox"
                 `ghostty --class=notes.term --gtk-tabs-location=hidden --initial-command="cd $HOME/notes/ && hx Systems.md"`]
    :tags {"tmux.term" 1 "firefox" 2 "notes.term" 3}
@@ -36,20 +36,17 @@
      :command `ghostty --class=brightness.term --gtk-tabs-location=hidden --initial-command="$HOME/.config/nixos/scripts/brightnessctl.sh; exec bash"`}
     "private.term"
     {:key [:l alt] :size large
-     :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class private.term --workspace private -- bash -c '$HOME/.config/nixos/private/scripts/scratchpad.sh; exec bash'`}
+     :command `ghostty --class=private.term --title=private --gtk-tabs-location=hidden --window-decoration=auto --initial-command="$HOME/.config/nixos/private/scripts/scratchpad.sh; exec bash"`}
     "ai.term"
     {:key [:i alt] :size large
-     :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class ai.term --workspace ai -- bash -c 'cd ~/.config/nixos; herdr; exec bash'`}
+     :command `ghostty --class=ai.term --title=ai --gtk-tabs-location=hidden --window-decoration=auto --initial-command="cd $HOME/.config/nixos; herdr; exec bash"`}
     # opencode attach http://vps:4096
-    "review.term"
-    {:key [:u alt] :size large
-     :command `ghostty --class=review.term --gtk-tabs-location=hidden --initial-command="cd $(zoxide query ~/projects/*/master) && tuicr"`}
     "llm.term"
     {:key [:h alt] :size large
      :command `ghostty --class=llm.term --gtk-tabs-location=hidden --initial-command=tenere`}
     # "remoteai.term"
     # {:key [:u alt] :size large
-    #  :command `wezterm --config initial_cols=184 --config initial_rows=49 start --class remoteai.term --workspace remoteai -- bash -c 'opencode; exec bash'`}
+    #  :command `ghostty --class=remoteai.term --title=remoteai --gtk-tabs-location=hidden --window-decoration=auto --initial-command='opencode; exec bash'`}
     # "ghdash.term"
     # {:key [:s alt] :size large
     #  :command `ghostty --class=ghdash.term --title=ghdash --gtk-tabs-location=hidden --window-decoration=auto --initial-command='gh-dash; exec bash'`}

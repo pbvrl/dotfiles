@@ -24,6 +24,21 @@ end
 alias y="yazi"
 alias fix-wl='set -gx WAYLAND_DISPLAY (ls -t /run/user/(id -u)/wayland-* | head -n 1 | xargs basename)'
 
+# For herdr to recognize claude, because I use a wrapper that handles launching claude.
+# I use the wrapper to avoid problems with claude being dynamically linked on nixos, under certain flags.
+function claude --wraps claude
+    HERDR_AGENT=claude command claude $argv
+end
+
+# Name herdr windows by the current dir
+if status is-interactive; and set -q HERDR_TAB_ID
+    function herdr_tab_name --on-variable PWD
+        set -l name (string replace -- "$HOME/projects/" "" $PWD); or set name (basename $PWD)
+        herdr tab rename $HERDR_TAB_ID $name &>/dev/null
+    end
+    herdr_tab_name
+end
+
 if status is-interactive
     atuin init fish | sed 's/-k up/up/' | source
 end

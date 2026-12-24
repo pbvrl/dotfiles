@@ -1,11 +1,9 @@
 // Desktop widget that displays the time, date, battery, cpu usage,
-// a keyboard overlay for layers,
-// and whether notifications are in hidden mode
+// and a keyboard overlay for layers
 
 // Requires:
 //   quickshell
 //   upower
-//   makoctl
 //   kanata
 //   socat - to listen to kanata's tcp socket
 
@@ -22,7 +20,6 @@ ShellRoot {
     property string currentDay: ""
     property int batteryPct: -1
     property int cpuPct: -1
-    property bool makoHidden: false
     property int kanataPort: 5829
     property string kanataLayer: "base"
     property color defaultColor: "#a8a8a8"
@@ -43,7 +40,6 @@ ShellRoot {
                 root.batteryPct = Math.round(UPower.displayDevice.percentage * 100)
             }
             cpuProcess.running = true
-            makoProcess.running = true
         }
     }
     Process {
@@ -54,17 +50,6 @@ ShellRoot {
             onRead: data => {
                 var usage = parseInt(data.trim())
                 if (!isNaN(usage)) root.cpuPct = usage
-            }
-        }
-    }
-    Process {
-        id: makoProcess
-        command: ["makoctl", "mode"]
-        running: false
-        stdout: SplitParser {
-            onRead: data => {
-                var mode = data.trim()
-                root.makoHidden = (mode === "hidden")
             }
         }
     }
@@ -108,15 +93,6 @@ ShellRoot {
             RowLayout {
                 id: content
                 spacing: 15
-                Column {
-                    Layout.alignment: Qt.AlignHCenter
-                    visible: root.makoHidden
-                    Text {
-                        text: "H"
-                        color: root.warningColor
-                        font { pointSize: 11; family: root.defaultFont }
-                    }
-                }
                 Column {
                     Layout.alignment: Qt.AlignHCenter
                     Text {
@@ -187,6 +163,5 @@ ShellRoot {
             root.batteryPct = Math.round(UPower.displayDevice.percentage * 100)
         }
         cpuProcess.running = true
-        makoProcess.running = true
     }
 }

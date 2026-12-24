@@ -256,7 +256,6 @@ Set up a new dotfile:
 |        | `systemctl stop kanata-default; kanata -c ~/.config/nixos/dotfiles/kanata/kanata.kbd` |
 | Helix | `:config-reload` |
 | Ghostty | Press `ctrl`+`shift`+`,` (default for `reload_config`) |
-| Mako | `makoctl reload` |
 | Tmux | `tmux source ~/.tmux.conf` |
 | Fish | `source ~/.config/fish/config.fish` |
 | Lazygit | Open a new instance |

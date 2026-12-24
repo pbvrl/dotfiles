@@ -10,10 +10,8 @@ import html
 
 MAX_BODY_BYTES = 3500
 
-# notify-send urgencies
-ROUTINE = "low"  # grey
-DONE = "normal"  # blue, finished
-ATTENTION = "critical"  # goldenrod, waiting on you
+ROUTINE_MS = 2000
+CODE_MS = 10000
 
 
 def truncate(body: str):
@@ -27,20 +25,17 @@ def truncate(body: str):
 
 def notify(
     body: str,
-    level: str = ROUTINE,
     title: str = "",
-    tag: str = "claude",
-    sticky: bool = False,
+    timeout: int = ROUTINE_MS,
 ):
     cmd = [
         "notify-send",
         "--app-name",
         "claude",
-        "--category",
-        tag,
         "--urgency",
-        level,
-        *(("-t", "0") if sticky else ()),  # 0 never expires
+        "low",
+        "--expire-time",
+        str(timeout),
         title or "claude",
         truncate(body),
     ]
@@ -48,6 +43,17 @@ def notify(
         subprocess.call(cmd, timeout=5)
     except (OSError, subprocess.TimeoutExpired):
         pass
+
+
+def code_title(data: dict, path: str):
+    cwd = data.get("cwd") or ""
+    projects = os.path.expanduser("~/projects/")
+    project = (
+        cwd.removeprefix(projects)
+        if cwd.startswith(projects)
+        else os.path.basename(cwd)
+    )
+    return f"{project} · {path.removeprefix(cwd + '/')}"
 
 
 def create_diff(old: str, new: str):
@@ -86,8 +92,6 @@ if __name__ == "__main__":
         tool = data.get("tool_name")
         input = data.get("tool_input")
         response = data.get("tool_response")
-        with open(os.path.expanduser("~/.claude/log-posttooluse.txt"), "a") as f:
-            f.write(f"Tool: {tool}\nPostToolUse:{input}\nResponse:{response}\n")
         if tool == "Task":
             if input.get("subagent_type") == "general-purpose":
                 notify(f"{tool} - {input.get('description')}")
@@ -114,18 +118,16 @@ if __name__ == "__main__":
             markup = generate_diff_markup(diff)
             notify(
                 markup,
-                title=input.get("file_path", "Unknown"),
-                tag="claude-edit",
-                sticky=True,
+                title=code_title(data, input.get("file_path", "Unknown")),
+                timeout=CODE_MS,
             )
         elif tool == "Write":
             diff = create_diff("", input.get("content"))
             markup = generate_diff_markup(diff)
             notify(
                 markup,
-                title=f"Write {input.get('file_path')}",
-                tag="claude-edit",
-                sticky=True,
+                title="Write " + code_title(data, input.get("file_path")),
+                timeout=CODE_MS,
             )
         elif tool == "TodoWrite":
             pass
@@ -141,9 +143,8 @@ if __name__ == "__main__":
             markup = generate_diff_markup(diff)
             notify(
                 markup,
-                title=f"{tool} {input.get('notebook_path')}",
-                tag="claude-edit",
-                sticky=True,
+                title=f"{tool} " + code_title(data, input.get("notebook_path")),
+                timeout=CODE_MS,
             )
         elif tool == "BashOutput":
             notify(f"{tool} - {input.get('bash_id')}")
@@ -151,10 +152,7 @@ if __name__ == "__main__":
             notify(f"{tool} - {input.get('shell_id')}")
         elif tool == "ExitPlanMode":
             if response.get("isAgent"):
-                notify(
-                    f"{tool} - AGENT - {response.get('plan')}",
-                    level=ATTENTION,
-                )
+                notify(f"{tool} - AGENT - {response.get('plan')}")
             else:
                 notify(f"{tool} - {response.get('plan')}")
         elif tool == "SlashCommand":
@@ -164,18 +162,5 @@ if __name__ == "__main__":
                 notify(f"{tool} - {input.get('command')} - Failure")
         else:
             notify(f"{tool} - {input}")
-    elif hook == "Stop":
-        notify("Finished", level=DONE)
-    elif hook == "Notification":
-        message = data.get("message")
-        if message.startswith("Claude needs your permission"):
-            notify(
-                "Waiting for input",
-                level=ATTENTION,
-            )
-        elif message == "Claude is waiting for your input":
-            pass
-        else:
-            notify(f"{hook} - {message}")
 
     sys.exit(0)
