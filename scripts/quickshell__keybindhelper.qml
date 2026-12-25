@@ -79,7 +79,6 @@ ShellRoot {
                 { "key": "Alt+g", "description": "Toggle lazygit in session dir" },
                 { "key": "Alt+o", "description": "Open sessionizer (sesh)" },
                 { "key": "Alt+Tab", "description": "Switch to last session" },
-                { "key": "Alt+v", "description": "Paste screenshot to claude code" },
                 { "key": "Alt+m", "description": "Split panes vertically" },
                 { "key": "Alt+f", "description": "Enter copy mode" },
             ]
