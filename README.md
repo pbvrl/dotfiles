@@ -91,7 +91,7 @@ sudo nixos-generate-config --no-filesystems --show-hardware-config > /home/nixos
 sudo nixos-install --root /mnt --impure --flake /home/nixos/.config/nixos#base
 ```
 
-9. Symlink dotfiles before rebooting, so rebooting lands in a ready system. Also set the user password, in case there's a problem autologging to river:
+9. Symlink dotfiles before rebooting, so rebooting lands in a ready system. Also set the user password, in case there's a problem autologging to Sway:
 
 > Ignore the "Cannot read ssh key" and the "su: Authentication service cannot retrieve authentication info" warnings, they resolve on first boot. Ignore "Activation script snippet 'setupSecrets' failed"
 
@@ -250,8 +250,7 @@ Set up a new dotfile:
 
 | Program | Reload options (not necessarily all) |
 |:---|:---|
-| River | Log out (Super+Shift+E) and back in.  |
-|       | `riverctl COMMAND` (avoids logging out) |
+| Sway | `swaymsg reload` |
 | Kanata | `sudo nixos-rebuild switch --impure --flake "/home/nixos/.config/nixos#$hostname"` |
 |        | `systemctl stop kanata-default; kanata -c ~/.config/nixos/dotfiles/kanata/kanata.kbd` |
 | Helix | `:config-reload` |

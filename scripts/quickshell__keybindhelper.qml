@@ -38,7 +38,7 @@ ShellRoot {
             ]
         },
         {
-            "category": "Compositor - River+forked Rijan",
+            "category": "Compositor - Sway",
             "keybindings": [
                 { "key": "Super+1-9", "description": "Switch to workspace" },
                 { "key": "Alt+i", "description": "Toggle AI agents (herdr)" },
@@ -133,7 +133,7 @@ ShellRoot {
     property var sourceFiles: [
         "~/.config/nixos/dotfiles/kanata/kanata.kbd",
         "~/.config/nixos/scripts_as_dotfiles/quickshell/keyboard_overlay.qml",
-        "~/.config/nixos/dotfiles/rijan/init.janet",
+        "~/.config/nixos/dotfiles/sway/config",
         "~/.config/nixos/dotfiles/helix/config.toml",
         "~/.config/nixos/dotfiles/tmux/.tmux.conf",
         "~/.config/nixos/dotfiles/herdr/config.toml",

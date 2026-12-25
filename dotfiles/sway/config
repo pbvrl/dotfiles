@@ -1,0 +1,94 @@
+set $super Mod4
+set $alt Mod1
+set $bind bindsym --no-repeat
+set $scratchpad $HOME/.config/nixos/scripts_as_dotfiles/sway/scratchpad.sh
+set $all_scratchpads [floating app_id="\.term$"]
+
+# Appearance
+output * bg #002b36 solid_color
+default_border none
+default_floating_border none
+
+# Input
+input type:keyboard {
+    repeat_rate 75
+    repeat_delay 250
+}
+focus_follows_mouse yes
+mouse_warping none
+
+# Autostart
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway && systemctl --user start nixos-fake-graphical-session.target # the desktop portal needs the target for screen sharing
+exec fcitx5
+exec quickshell
+exec fnott
+exec gammastep -O 3800
+exec handy --start-hidden
+exec $HOME/.config/nixos/scripts/llmfit__serve.sh
+exec $HOME/.config/nixos/scripts/quickshell__keybindhelper.qml
+
+# Workspaces
+exec ghostty --class=tmux.term --gtk-tabs-location=hidden --initial-command="sesh connect $(zoxide query projects/ /master)"
+exec firefox
+exec ghostty --class=notes.term --gtk-tabs-location=hidden --initial-command="cd $HOME/notes/ && hx Systems.md"
+assign [app_id="^tmux.term$"] workspace number 1
+assign [app_id="^firefox$"] workspace number 2
+assign [app_id="^notes.term$"] workspace number 3
+$bind $super+1 $all_scratchpads move scratchpad; workspace number 1
+$bind $super+2 $all_scratchpads move scratchpad; workspace number 2
+$bind $super+3 $all_scratchpads move scratchpad; workspace number 3
+$bind $super+4 $all_scratchpads move scratchpad; workspace number 4
+$bind $super+5 $all_scratchpads move scratchpad; workspace number 5
+$bind $super+6 $all_scratchpads move scratchpad; workspace number 6
+$bind $super+7 $all_scratchpads move scratchpad; workspace number 7
+$bind $super+8 $all_scratchpads move scratchpad; workspace number 8
+$bind $super+9 $all_scratchpads move scratchpad; workspace number 9
+$bind $super+Shift+1 move container to workspace number 1
+$bind $super+Shift+2 move container to workspace number 2
+$bind $super+Shift+3 move container to workspace number 3
+$bind $super+Shift+4 move container to workspace number 4
+$bind $super+Shift+5 move container to workspace number 5
+$bind $super+Shift+6 move container to workspace number 6
+$bind $super+Shift+7 move container to workspace number 7
+$bind $super+Shift+8 move container to workspace number 8
+$bind $super+Shift+9 move container to workspace number 9
+
+# Scratchpads
+for_window [app_id="^(wifi|audio|brightness|private|ai|llm|news)\.term$"] floating enable, move scratchpad
+
+set $wifi wifi.term 700 700 ghostty --class=wifi.term --gtk-tabs-location=hidden --initial-command='nmtui connect; exec bash'
+exec $scratchpad start $wifi
+$bind $super+q exec $scratchpad toggle $wifi
+
+set $audio audio.term 700 500 ghostty --class=audio.term --gtk-tabs-location=hidden --initial-command='wiremix --tab output --tabs output input configuration; exec bash'
+exec $scratchpad start $audio
+$bind $super+w exec $scratchpad toggle $audio
+
+set $brightness brightness.term 700 200 ghostty --class=brightness.term --gtk-tabs-location=hidden --initial-command="$HOME/.config/nixos/scripts/brightnessctl.sh; exec bash"
+exec $scratchpad start $brightness
+$bind $super+e exec $scratchpad toggle $brightness
+
+set $private private.term 90ppt 99ppt ghostty --class=private.term --title=private --gtk-tabs-location=hidden --window-decoration=client --initial-command="$HOME/.config/nixos/private/scripts/scratchpad.sh; exec bash"
+exec $scratchpad start $private
+$bind $alt+l exec $scratchpad toggle $private
+
+set $ai ai.term 90ppt 99ppt ghostty --class=ai.term --title=ai --gtk-tabs-location=hidden --window-decoration=client --initial-command="cd $HOME/.config/nixos; herdr; exec bash"
+exec $scratchpad start $ai
+$bind $alt+i exec $scratchpad toggle $ai
+
+set $llm llm.term 90ppt 99ppt ghostty --class=llm.term --gtk-tabs-location=hidden --initial-command=tenere
+exec $scratchpad start $llm
+$bind $alt+h exec $scratchpad toggle $llm
+
+set $news news.term 90ppt 99ppt ghostty --class=news.term --title=news --gtk-tabs-location=hidden --window-decoration=client --initial-command=newsagg
+exec $scratchpad start $news
+$bind $alt+d exec $scratchpad toggle $news
+
+# Shortcuts
+$bind $super+p exec fuzzel
+$bind $alt+c exec grim - | wl-copy
+$bind $alt+a exec $HOME/.config/nixos/scripts_as_dotfiles/fnott/dismiss_oldest_notification.sh
+$bind $alt+space exec handy --toggle-transcription
+$bind $super+h exec qs ipc -p $HOME/.config/nixos/scripts/quickshell__keybindhelper.qml call KeybindHelperHandler toggle
+$bind $super+Shift+q kill
+$bind $super+Shift+e exit

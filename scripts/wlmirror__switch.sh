@@ -4,7 +4,7 @@
 
 # Requires:
 #   wlr-randr
-#   riverctl
+#   swaymsg
 #   wl-mirror
 
 echo "WARNING: Once done using the secondary display but before disconnecting it, run this script again. Otherwise, if you forgot to, then reboot."
@@ -18,14 +18,14 @@ if [ "$MAIN_STATE" = "yes" ]; then
     # If the main display is on, switch to secondary-only 
     pkill wl-mirror
     wlr-randr --output $SECONDARY_DISPLAY --pos 3000,3000
-    riverctl focus-output $SECONDARY_DISPLAY
+    swaymsg focus output $SECONDARY_DISPLAY
     wl-mirror --fullscreen $MAIN_DISPLAY &
     sleep 1
     wlr-randr --output $MAIN_DISPLAY --off
-    riverctl focus-output $SECONDARY_DISPLAY
+    swaymsg focus output $SECONDARY_DISPLAY
 else
     # If it is off, switch back to it
     wlr-randr --output $MAIN_DISPLAY --on
-    riverctl focus-output $MAIN_DISPLAY
+    swaymsg focus output $MAIN_DISPLAY
     pkill wl-mirror
 fi

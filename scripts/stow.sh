@@ -2,7 +2,7 @@
 
 # Symlink dotfiles to where each program expects theirs.
 
-mkdir -p "$HOME/.config/river"
+mkdir -p "$HOME/.config/sway"
 mkdir -p "$HOME/.config/quickshell"
 mkdir -p "$HOME/.config/nvim"
 mkdir -p "$HOME/.config/fcitx5"
@@ -27,11 +27,11 @@ mkdir -p "$HOME/.config/herdr"
 mkdir -p "$HOME/.config/tuicr"
 
 cd "$HOME/.config/nixos/scripts_as_dotfiles" || exit  
-stow --restow river         -t "$HOME/.config/river"
 stow --restow quickshell    -t "$HOME/.config/quickshell"
 stow --restow lazyvim       -t "$HOME/.config/nvim"
 cd "$HOME/.config/nixos/dotfiles" || exit  
 stow --restow fcitx5        -t "$HOME/.config/fcitx5"
+stow --restow sway          -t "$HOME/.config/sway"
 # rm $HOME/.config/fish/config.fish
 stow --restow fish          -t "$HOME/.config/fish"
 stow --restow ghostty       -t "$HOME/.config/ghostty"
